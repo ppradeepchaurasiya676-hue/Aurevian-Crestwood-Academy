@@ -1,0 +1,911 @@
+import type {
+  AdmissionRecord,
+  AttendanceRecord,
+  AuditLogItem,
+  EnquiryItem,
+  EventItem,
+  FaqItem,
+  FeeStructureItem,
+  GalleryPhoto,
+  HomeworkItem,
+  MessageItem,
+  NoticeItem,
+  PaymentRecord,
+  ReviewItem,
+  StudentRecord,
+  TeamMember,
+} from '../src/types/school';
+
+export const IMAGES = {
+  hero: '/src/assets/images/hero_kindergarten_garden_1797908264942.jpg',
+  classroom: '/src/assets/images/about_playway_classroom_1797908265872.jpg',
+  playArea: '/src/assets/images/campus_play_area_1797908266167.jpg',
+  artActivity: '/src/assets/images/campus_activity_art_1797908266147.jpg',
+  schoolBus: '/src/assets/images/campus_school_bus_1797908266218.jpg',
+  director: '/src/assets/images/director_portrait_warm_1797908266691.jpg',
+  principal: '/src/assets/images/principal_portrait_warm_1797909512155.jpg',
+};
+
+export const INITIAL_FEES: FeeStructureItem[] = [
+  {
+    id: 'playgroup',
+    className: 'Playgroup',
+    ageRangeEn: '2 – 3 Years',
+    ageRangeHi: '2 – 3 वर्ष',
+    admissionFee: 2500,
+    tuitionMonthly: 750,
+    activityAnnual: 1200,
+    transportMonthly: 500,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'nursery',
+    className: 'Nursery',
+    ageRangeEn: '3 – 4 Years',
+    ageRangeHi: '3 – 4 वर्ष',
+    admissionFee: 3000,
+    tuitionMonthly: 850,
+    activityAnnual: 1500,
+    transportMonthly: 500,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'lkg',
+    className: 'LKG',
+    ageRangeEn: '4 – 5 Years',
+    ageRangeHi: '4 – 5 वर्ष',
+    admissionFee: 3500,
+    tuitionMonthly: 950,
+    activityAnnual: 1800,
+    transportMonthly: 550,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'ukg',
+    className: 'UKG',
+    ageRangeEn: '5 – 6 Years',
+    ageRangeHi: '5 – 6 वर्ष',
+    admissionFee: 3500,
+    tuitionMonthly: 1050,
+    activityAnnual: 2000,
+    transportMonthly: 550,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'class-1',
+    className: 'Class 1',
+    ageRangeEn: '6 – 7 Years',
+    ageRangeHi: '6 – 7 वर्ष',
+    admissionFee: 4000,
+    tuitionMonthly: 1150,
+    activityAnnual: 2200,
+    transportMonthly: 600,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'class-2',
+    className: 'Class 2',
+    ageRangeEn: '7 – 8 Years',
+    ageRangeHi: '7 – 8 वर्ष',
+    admissionFee: 4000,
+    tuitionMonthly: 1200,
+    activityAnnual: 2200,
+    transportMonthly: 600,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'class-3',
+    className: 'Class 3',
+    ageRangeEn: '8 – 9 Years',
+    ageRangeHi: '8 – 9 वर्ष',
+    admissionFee: 4200,
+    tuitionMonthly: 1300,
+    activityAnnual: 2400,
+    transportMonthly: 600,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'class-4',
+    className: 'Class 4',
+    ageRangeEn: '9 – 10 Years',
+    ageRangeHi: '9 – 10 वर्ष',
+    admissionFee: 4200,
+    tuitionMonthly: 1350,
+    activityAnnual: 2400,
+    transportMonthly: 650,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'class-5',
+    className: 'Class 5',
+    ageRangeEn: '10 – 11 Years',
+    ageRangeHi: '10 – 11 वर्ष',
+    admissionFee: 4500,
+    tuitionMonthly: 1450,
+    activityAnnual: 2500,
+    transportMonthly: 650,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'class-6',
+    className: 'Class 6',
+    ageRangeEn: '11 – 12 Years',
+    ageRangeHi: '11 – 12 वर्ष',
+    admissionFee: 5000,
+    tuitionMonthly: 1600,
+    activityAnnual: 2800,
+    transportMonthly: 700,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'class-7',
+    className: 'Class 7',
+    ageRangeEn: '12 – 13 Years',
+    ageRangeHi: '12 – 13 वर्ष',
+    admissionFee: 5000,
+    tuitionMonthly: 1700,
+    activityAnnual: 2800,
+    transportMonthly: 700,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'class-8',
+    className: 'Class 8',
+    ageRangeEn: '13 – 14 Years',
+    ageRangeHi: '13 – 14 वर्ष',
+    admissionFee: 5500,
+    tuitionMonthly: 1850,
+    activityAnnual: 3000,
+    transportMonthly: 750,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'class-9',
+    className: 'Class 9',
+    ageRangeEn: '14 – 15 Years',
+    ageRangeHi: '14 – 15 वर्ष',
+    admissionFee: 6000,
+    tuitionMonthly: 2100,
+    activityAnnual: 3200,
+    transportMonthly: 750,
+    dueDateLabel: '10th of every month',
+  },
+  {
+    id: 'class-10',
+    className: 'Class 10',
+    ageRangeEn: '15 – 16 Years',
+    ageRangeHi: '15 – 16 वर्ष',
+    admissionFee: 6500,
+    tuitionMonthly: 2300,
+    activityAnnual: 3500,
+    transportMonthly: 750,
+    dueDateLabel: '10th of every month',
+  },
+];
+
+export const INITIAL_FAQS: FaqItem[] = [
+  // Admission (3)
+  {
+    id: 'faq-1',
+    category: 'Admission',
+    questionEn: 'What is the minimum age for admission?',
+    answerEn:
+      'Children can join Playgroup (PG) from 2 years, Nursery from 3, LKG from 4, UKG from 5, and Classes 1 through 10 based on age and previous class completion as of 31st March.',
+    questionHi: 'प्रवेश (एडमिशन) के लिए न्यूनतम आयु क्या है?',
+    answerHi:
+      'बच्चे 2 वर्ष की आयु से प्लेग्रुप (PG), 3 से नर्सरी, 4 से एलकेजी, 5 से यूकेजी तथा पिछली कक्षा की योग्यता के आधार पर कक्षा 1 से 10 तक में प्रवेश ले सकते हैं।',
+  },
+  {
+    id: 'faq-2',
+    category: 'Admission',
+    questionEn: 'Which documents are required for admission?',
+    answerEn:
+      'Please bring a copy of the student’s Birth Certificate, Aadhaar Card (if available), 4 passport-size photos, parent Aadhaar/address proof, and immunization card copy (for Pre-Primary). For Classes 1–10, include Transfer Certificate (TC) and last report card.',
+    questionHi: 'एडमिशन के लिए कौन-कौन से दस्तावेज़ जरूरी हैं?',
+    answerHi:
+      'छात्र का जन्म प्रमाण पत्र, आधार कार्ड (यदि उपलब्ध हो), 4 पासपोर्ट साइज फोटो, माता-पिता का आधार/पता प्रमाण तथा कक्षा 1 से 10 के लिए TC व पिछली अंकतालिका आवश्यक है।',
+  },
+  {
+    id: 'faq-3',
+    category: 'Admission',
+    questionEn: 'Can I apply for admission online?',
+    answerEn:
+      'Yes! Fill out the form on our Admission page to receive an instant Application Number (KGES-2026-XXXX). You can then track the approval status anytime inside the Parent Portal.',
+    questionHi: 'क्या मैं ऑनलाइन एडमिशन फॉर्म भर सकता हूँ?',
+    answerHi:
+      'जी हाँ! हमारे एडमिशन पेज पर फॉर्म भरते ही आपको एक एप्लीकेशन नंबर मिल जाएगा। इसकी स्थिति आप पेरेंट पोर्टल में देख सकते हैं।',
+  },
+  {
+    id: 'faq-4',
+    category: 'Admission',
+    questionEn: 'Is the school open for parent visits before admission?',
+    answerEn:
+      'Yes, parents are warmly invited to visit the campus Monday to Saturday between 9:00 AM and 12:30 PM. You can book a visit slot on our Contact page (Phone: Unknown).',
+    questionHi: 'क्या एडमिशन से पहले स्कूल देखने आ सकते हैं?',
+    answerHi:
+      'जी बिल्कुल! आप सोमवार से शनिवार सुबह 9:00 से दोपहर 12:30 बजे तक कैंपस विजिट कर सकते हैं या हमारे कॉन्टैक्ट पेज से समय तय कर सकते हैं (फ़ोन: Unknown)।',
+  },
+  // Fees (3)
+  {
+    id: 'faq-5',
+    category: 'Fees',
+    questionEn: 'What are the monthly fee payment due dates?',
+    answerEn:
+      'Monthly tuition and transport fees are payable by the 10th of every month. Automated reminders appear inside the Parent Portal so you never miss a date.',
+    questionHi: 'फीस जमा करने की अंतिम तारीख क्या होती है?',
+    answerHi:
+      'मासिक ट्यूशन और ट्रांसपोर्ट फीस हर महीने की 10 तारीख तक जमा की जा सकती है। पेरेंट पोर्टल में आपको रिमाइंडर भी दिखाई देगा।',
+  },
+  {
+    id: 'faq-6',
+    category: 'Fees',
+    questionEn: 'Which online payment methods are accepted?',
+    answerEn:
+      'We accept UPI (PhonePe, Google Pay, Paytm), Debit/Credit Cards, and Net Banking through our secure Razorpay-style payment page. Every payment generates an instant PDF receipt.',
+    questionHi: 'ऑनलाइन फीस किन माध्यमों से जमा की जा सकती है?',
+    answerHi:
+      'आप UPI (PhonePe, Google Pay, Paytm), डेबिट/क्रेडिट कार्ड और नेट बैंकिंग द्वारा फीस जमा कर सकते हैं। भुगतान के तुरंत बाद PDF रसीद डाउनलोड हो जाती है।',
+  },
+  {
+    id: 'faq-7',
+    category: 'Fees',
+    questionEn: 'Are there any hidden charges besides the fee table?',
+    answerEn:
+      'No hidden charges. The class-wise fee table clearly lists Admission, Monthly Tuition, Annual Activity, and Optional Transport fees. Uniforms and books are billed transparently at cost.',
+    questionHi: 'क्या फीस तालिका के अलावा कोई अतिरिक्त शुल्क है?',
+    answerHi:
+      'कोई छिपा हुआ शुल्क नहीं है। प्रवेश, मासिक ट्यूशन, वार्षिक गतिविधि और वैकल्पिक बस शुल्क स्पष्ट रूप से दिए गए हैं।',
+  },
+  // Timings (3)
+  {
+    id: 'faq-8',
+    category: 'Timings',
+    questionEn: 'What are the school timings for each class?',
+    answerEn:
+      'Pre-Primary (PG – UKG): 8:00 AM – 1:30 PM · Primary (Class 1 – 5): 8:00 AM – 2:00 PM · Middle (Class 6 – 8): 7:45 AM – 2:15 PM · Secondary (Class 9 – 10): 7:45 AM – 2:30 PM (Monday to Saturday).',
+    questionHi: 'प्रत्येक कक्षा का स्कूल समय क्या है?',
+    answerHi:
+      'प्री-प्राइमरी (PG – UKG): सुबह 8:00 – दोपहर 1:30 · प्राइमरी (1–5): 8:00 – 2:00 · मिडिल (6–8): 7:45 – 2:15 · सेकेंडरी (9–10): 7:45 – 2:30 (सोमवार से शनिवार)।',
+  },
+  {
+    id: 'faq-9',
+    category: 'Timings',
+    questionEn: 'Do timings change during summer or winter?',
+    answerEn:
+      'Yes, seasonal adjustments are announced in advance through the Parent Portal notices and WhatsApp broadcasts to keep young children comfortable in Bihar’s weather.',
+    questionHi: 'क्या गर्मी या सर्दी में समय बदलता है?',
+    answerHi:
+      'जी हाँ, मौसम के अनुसार समय में बदलाव की सूचना पहले से पेरेंट पोर्टल और व्हाट्सएप के माध्यम से दी जाती है।',
+  },
+  // Safety (3)
+  {
+    id: 'faq-10',
+    category: 'Safety',
+    questionEn: 'How is child safety ensured on campus?',
+    answerEn:
+      'Our entire campus has CCTV coverage across classrooms, corridors, and play areas, a single monitored entry gate, trained female attendants, rounded child-safe furniture, and a first-aid room.',
+    questionHi: 'स्कूल में बच्चों की सुरक्षा कैसे सुनिश्चित की जाती है?',
+    answerHi:
+      'पूरे कैंपस में CCTV कैमरे, एक सुरक्षित मुख्य गेट, प्रशिक्षित महिला आया/सहायक, बिना नुकीले किनारों वाला फर्नीचर और प्राथमिक उपचार (फर्स्ट एड) की सुविधा है।',
+  },
+  {
+    id: 'faq-11',
+    category: 'Safety',
+    questionEn: 'How do you handle pickup verification?',
+    answerEn:
+      'Children are released only to registered parents or authorized guardians listed in the Parent Portal. Unexpected pickup changes require prior phone verification with the school office.',
+    questionHi: 'छुट्टी के समय बच्चों की हैंडओवर प्रक्रिया क्या है?',
+    answerHi:
+      'बच्चे केवल पंजीकृत माता-पिता या अधिकृत अभिभावक को ही सौंपे जाते हैं। किसी अन्य व्यक्ति को भेजने से पहले स्कूल ऑफिस में कॉल कर पुष्टि करना आवश्यक है।',
+  },
+  {
+    id: 'faq-12',
+    category: 'Safety',
+    questionEn: 'How is hygiene and drinking water maintained?',
+    answerEn:
+      'Classrooms and child-height washrooms are sanitized daily. Clean RO filtered drinking water is available on every floor, and children wash hands before snacks and after play.',
+    questionHi: 'स्कूल में स्वच्छता और पीने के पानी की क्या व्यवस्था है?',
+    answerHi:
+      'कक्षाओं और वॉशरूम की रोज़ाना सफाई होती है। बच्चों के लिए स्वच्छ RO पीने का पानी उपलब्ध है और टिफ़िन से पहले हाथ धोने की आदत डलवाई जाती है।',
+  },
+  // Transport (2)
+  {
+    id: 'faq-13',
+    category: 'Transport',
+    questionEn: 'Which areas are covered by the school bus?',
+    answerEn:
+      'Transport routes are currently listed as Unknown Location. Please submit an enquiry on our Contact page for updated route details.',
+    questionHi: 'स्कूल बस किन क्षेत्रों में चलती है?',
+    answerHi:
+      'स्कूल बस का मार्ग अभी अज्ञात स्थान (Unknown Location) है। ताज़ा जानकारी के लिए कॉन्टैक्ट पेज पर संदेश भेजें।',
+  },
+  {
+    id: 'faq-14',
+    category: 'Transport',
+    questionEn: 'Is there an attendant inside the school bus?',
+    answerEn:
+      'Yes, every bus route includes a trained attendant to assist children boarding and exiting safely at each pickup point.',
+    questionHi: 'क्या स्कूल बस में बच्चों की देखभाल के लिए सहायक होते हैं?',
+    answerHi:
+      'जी हाँ, हर बस में एक प्रशिक्षित सहायक रहते हैं जो बच्चों को सुरक्षित रूप से चढ़ने-उतरने में मदद करते हैं।',
+  },
+  // Curriculum (3)
+  {
+    id: 'faq-15',
+    category: 'Curriculum',
+    questionEn: 'What teaching methodology does the school follow?',
+    answerEn:
+      'We follow joyful Play-Way and Montessori-inspired learning—blending phonics, storytelling, wooden counting blocks, music, art, yoga, and everyday good manners.',
+    questionHi: 'स्कूल में पढ़ाने का तरीका कैसा है?',
+    answerHi:
+      'हम खेल-खेल में सीखने (प्ले-वे) और मोंटेसरी पद्धति का उपयोग करते हैं—कहानी, कविता, ब्लॉक्स, संगीत, कला और योग के माध्यम से बच्चों को पढ़ाया जाता है।',
+  },
+  {
+    id: 'faq-16',
+    category: 'Curriculum',
+    questionEn: 'Are Hindi and English both taught?',
+    answerEn:
+      'Yes! Spoken English is built gently through daily greetings, rhymes, and conversation, while Hindi reading and writing foundations are taught with equal warmth and pride.',
+    questionHi: 'क्या हिंदी और अंग्रेज़ी दोनों सिखाई जाती हैं?',
+    answerHi:
+      'जी हाँ! बच्चों को बोलचाल की अंग्रेज़ी के साथ-साथ हिंदी पढ़ने और लिखने की मजबूत नींव सिखाई जाती है।',
+  },
+  {
+    id: 'faq-17',
+    category: 'Curriculum',
+    questionEn: 'Do you conduct art, dance, music, and yoga classes?',
+    answerEn:
+      'Yes, weekly schedules include dedicated periods for drawing & craft, rhymes & dance, basic music, and gentle children’s yoga to support holistic growth.',
+    questionHi: 'क्या कला, नृत्य, संगीत और योग की कक्षाएं होती हैं?',
+    answerHi:
+      'जी हाँ, सप्ताह में चित्रकला, शिल्प, नृत्य, संगीत और बच्चों के सरल योग की नियमित कक्षाएं होती हैं।',
+  },
+  // Food (2)
+  {
+    id: 'faq-18',
+    category: 'Food',
+    questionEn: 'What should parents pack in the child’s tiffin?',
+    answerEn:
+      'We encourage simple, homemade, nutritious vegetarian snacks such as paratha, idli, poha, seasonal fruits, or sandwiches. Please avoid packaged chips, fizzy drinks, and chocolates on regular days.',
+    questionHi: 'बच्चे के टिफ़िन में क्या देना चाहिए?',
+    answerHi:
+      'घर का बना पौष्टिक और सरल शाकाहारी नाश्ता जैसे पराठा, इडली, पोहा या फल दें। नियमित दिनों में पैकेट वाले चिप्स और कोल्ड ड्रिंक्स से बचें।',
+  },
+  {
+    id: 'faq-19',
+    category: 'Food',
+    questionEn: 'Can we celebrate our child’s birthday at school?',
+    answerEn:
+      'Yes! Parents may inform the class teacher a day prior. We love singing together and sharing small healthy treats or storybooks with classmates.',
+    questionHi: 'क्या स्कूल में बच्चे का जन्मदिन मना सकते हैं?',
+    answerHi:
+      'जी हाँ! एक दिन पहले कक्षा शिक्षक को बता दें। हम सब मिलकर जन्मदिन की शुभकामनाएं गाते हैं और खुशी साझा करते हैं।',
+  },
+  // Parent Communication (3)
+  {
+    id: 'faq-20',
+    category: 'Parent Communication',
+    questionEn: 'How will I receive daily homework and notices?',
+    answerEn:
+      'All notices, circulars, daily homework, event dates, and class photo albums are updated directly inside your password/OTP-protected Parent Portal.',
+    questionHi: 'मुझे रोज़ का होमवर्क और नोटिस कैसे मिलेंगे?',
+    answerHi:
+      'सभी नोटिस, होमवर्क, कार्यक्रम कैलेंडर और कक्षा की फोटो सीधे आपके सुरक्षित पेरेंट पोर्टल में अपडेट किए जाते हैं।',
+  },
+  {
+    id: 'faq-21',
+    category: 'Parent Communication',
+    questionEn: 'How often are Parent-Teacher Meetings (PTM) held?',
+    answerEn:
+      'PTMs are held every two months, and parents can also message the teacher directly inside the Parent Portal whenever they have a quick question.',
+    questionHi: 'पेरेंट-टीचर मीटिंग (PTM) कब होती है?',
+    answerHi:
+      'हर दो महीने में PTM आयोजित की जाती है। इसके अलावा आप पेरेंट पोर्टल से कभी भी शिक्षक को संदेश भेज सकते हैं।',
+  },
+  {
+    id: 'faq-22',
+    category: 'Parent Communication',
+    questionEn: 'How are children’s photos and data protected?',
+    answerEn:
+      'Class gallery albums inside the Parent Portal are visible only to authenticated parents, and family phone numbers/addresses are strictly kept private inside protected records.',
+    questionHi: 'बच्चों की फोटो और डेटा की सुरक्षा कैसे होती है?',
+    answerHi:
+      'कक्षा की फोटो केवल लॉगिन किए गए माता-पिता को दिखती हैं और परिवार का मोबाइल नंबर व पता पूरी तरह सुरक्षित और निजी रखा जाता है।',
+  },
+];
+
+export const INITIAL_NOTICES: NoticeItem[] = [
+  {
+    id: 'not-1',
+    title: 'Admissions Open for Session 2026–27',
+    body: 'Limited seats are available across PG to Class 10 (Playgroup, Nursery, LKG, UKG & Classes 1–10). Visit campus Mon–Sat (9:00 AM – 12:30 PM) or apply online through our Admission page.',
+    audience: 'All',
+    date: '2026-12-18',
+    postedBy: 'Mrs. Sunita Verma (Director)',
+  },
+  {
+    id: 'not-2',
+    title: 'Winter Timing Update',
+    body: 'From Monday, morning assembly will begin at 8:30 AM for all classes to keep children warm and comfortable during foggy mornings.',
+    audience: 'All',
+    date: '2026-12-15',
+    postedBy: 'School Office',
+  },
+  {
+    id: 'not-3',
+    title: 'LKG Storytelling & Rhyme Morning',
+    body: 'Please send your child dressed in a bright yellow or sky-blue outfit this Friday for our joyful winter storytelling circle.',
+    audience: 'LKG',
+    date: '2026-12-12',
+    postedBy: 'Priya Singh (Class Teacher)',
+  },
+];
+
+export const INITIAL_HOMEWORK: HomeworkItem[] = [
+  {
+    id: 'hw-1',
+    className: 'LKG',
+    subject: 'English Phonics',
+    title: 'Practice Letters A to H with sounds',
+    instructions: 'Trace pages 12–13 in the workbook and spot 3 things at home that start with "B" or "C".',
+    dueDate: '2026-12-23',
+    postedBy: 'Priya Singh',
+  },
+  {
+    id: 'hw-2',
+    className: 'LKG',
+    subject: 'Number Fun',
+    title: 'Count objects 1 to 15',
+    instructions: 'Help count spoons or fruits together at home and circle numbers 11–15 on worksheet 6.',
+    dueDate: '2026-12-24',
+    postedBy: 'Priya Singh',
+  },
+  {
+    id: 'hw-3',
+    className: 'Nursery',
+    subject: 'Art & Coloring',
+    title: 'Color the smiling sun & mango',
+    instructions: 'Use yellow and green crayons gently inside the outlines on sheet 4.',
+    dueDate: '2026-12-23',
+    postedBy: 'Anjali Kumari',
+  },
+];
+
+export const INITIAL_GALLERY: GalleryPhoto[] = [
+  {
+    id: 'gal-1',
+    album: 'Classrooms & Play',
+    titleEn: 'Sunny Play-Way Classroom',
+    titleHi: 'उजली प्ले-वे कक्षा',
+    imageUrl: IMAGES.classroom,
+    date: '2026-12-10',
+  },
+  {
+    id: 'gal-2',
+    album: 'Sports Day',
+    titleEn: 'Safe Outdoor Garden Playground',
+    titleHi: 'सुरक्षित बाहरी खेल मैदान',
+    imageUrl: IMAGES.playArea,
+    date: '2026-12-05',
+  },
+  {
+    id: 'gal-3',
+    album: 'Art & Craft',
+    titleEn: 'Crayons, Storybooks & Music Corner',
+    titleHi: 'रंग, कहानियाँ और संगीत कोना',
+    imageUrl: IMAGES.artActivity,
+    date: '2026-11-28',
+  },
+  {
+    id: 'gal-4',
+    album: 'Annual Day',
+    titleEn: 'Aurevian Crestwood Academy Campus & Welcome Bus',
+    titleHi: 'ऑरेवियन क्रेस्टवुड एकेडमी कैंपस और स्कूल बस',
+    imageUrl: IMAGES.hero,
+    date: '2026-11-20',
+  },
+  {
+    id: 'gal-5',
+    album: 'Independence Day',
+    titleEn: 'Safe Morning School Bus Service',
+    titleHi: 'सुरक्षित स्कूल बस सेवा',
+    imageUrl: IMAGES.schoolBus,
+    date: '2026-11-12',
+  },
+  {
+    id: 'gal-6',
+    album: 'Holi & Diwali',
+    titleEn: 'Warm Storytime With Our Director',
+    titleHi: 'निदेशिका के साथ कहानी समय',
+    imageUrl: IMAGES.director,
+    date: '2026-10-29',
+  },
+];
+
+export const INITIAL_EVENTS: EventItem[] = [
+  {
+    id: 'ev-1',
+    titleEn: 'Annual Winter Sports Morning',
+    titleHi: 'वार्षिक विंटर स्पोर्ट्स डे',
+    date: '2027-01-16',
+    time: '9:30 AM – 12:30 PM',
+    venue: 'School Garden Courtyard',
+    category: 'Sports',
+  },
+  {
+    id: 'ev-2',
+    titleEn: 'Republic Day Flag Hoisting & Songs',
+    titleHi: 'गणतंत्र दिवस समारोह',
+    date: '2027-01-26',
+    time: '8:30 AM – 10:30 AM',
+    venue: 'Campus Lawn',
+    category: 'Festival',
+  },
+  {
+    id: 'ev-3',
+    titleEn: 'Parent-Teacher Meeting (Term 2)',
+    titleHi: 'पेरेंट-टीचर मीटिंग',
+    date: '2027-02-06',
+    time: '9:00 AM – 1:00 PM',
+    venue: 'Respective Classrooms',
+    category: 'PTM',
+  },
+  {
+    id: 'ev-4',
+    titleEn: 'Annual Day & Cultural Celebration',
+    titleHi: 'वार्षिक उत्सव एवं सांस्कृतिक कार्यक्रम',
+    date: '2027-02-20',
+    time: '10:00 AM – 1:30 PM',
+    venue: 'Aurevian Crestwood Academy Activity Hall',
+    category: 'Annual Day',
+  },
+  {
+    id: 'ev-5',
+    titleEn: 'Holi Colors of Joy (Organic Flowers)',
+    titleHi: 'फूलों की होली उत्सव',
+    date: '2027-03-20',
+    time: '9:30 AM – 11:30 AM',
+    venue: 'Garden Play Area',
+    category: 'Festival',
+  },
+];
+
+export const INITIAL_TEAM: TeamMember[] = [
+  {
+    id: 'tm-1',
+    name: 'Mrs. Sunita Verma',
+    roleEn: 'Founder & Director',
+    roleHi: 'संस्थापक एवं निदेशिका',
+    qualification: 'M.Ed., School Education',
+    experience: '14+ Years',
+    bioEn: 'Dedicated to building a warm English-medium school (PG to Class 10) where every child feels seen, safe, and eager to learn each morning.',
+    bioHi: 'PG से कक्षा 10 तक एक ऐसा सुरक्षित और स्नेहपूर्ण अंग्रेज़ी माध्यम स्कूल बनाने के लिए समर्पित जहाँ हर बच्चा खुशी-खुशी सीखने आए।',
+    imageUrl: IMAGES.director,
+    initials: 'SV',
+    accent: 'sky',
+  },
+  {
+    id: 'tm-principal',
+    name: 'Mr. Rajesh Sharma',
+    roleEn: 'Principal',
+    roleHi: 'प्रधानाचार्य',
+    qualification: 'M.Sc., B.Ed. (Academic Leadership)',
+    experience: '16+ Years',
+    bioEn: 'Leads day-to-day academics, teacher mentoring, discipline, and board readiness from PG to Class 10 with a calm, student-first approach.',
+    bioHi: 'PG से कक्षा 10 तक शैक्षणिक गुणवत्ता, शिक्षक मार्गदर्शन, अनुशासन और परीक्षा तैयारी का कुशल नेतृत्व करते हैं।',
+    imageUrl: IMAGES.principal,
+    initials: 'RS',
+    accent: 'sun',
+  },
+  {
+    id: 'tm-2',
+    name: 'Priya Singh',
+    roleEn: 'Senior LKG Teacher',
+    roleHi: 'वरिष्ठ एलकेजी शिक्षिका',
+    qualification: 'B.A., NTT Certified',
+    experience: '8 Years',
+    bioEn: 'Specializes in English phonics, storytelling circles, and gentle handwriting readiness.',
+    bioHi: 'अंग्रेज़ी फोनिक्स, कहानी वाचन और सुंदर लेखन की तैयारी में विशेषज्ञ।',
+    initials: 'PS',
+    accent: 'sun',
+  },
+  {
+    id: 'tm-3',
+    name: 'Anjali Kumari',
+    roleEn: 'Nursery Class Teacher',
+    roleHi: 'नर्सरी कक्षा शिक्षिका',
+    qualification: 'B.Sc., Montessori Diploma',
+    experience: '6 Years',
+    bioEn: 'Turns numbers, colors, and shapes into hands-on puzzles and joyful classroom games.',
+    bioHi: 'संख्याओं, रंगों और आकृतियों को खेल और पहेलियों से मज़ेदार बनाती हैं।',
+    initials: 'AK',
+    accent: 'garden',
+  },
+  {
+    id: 'tm-4',
+    name: 'Kavita Devi',
+    roleEn: 'Playgroup Facilitator',
+    roleHi: 'प्लेग्रुप शिक्षिका',
+    qualification: 'B.A., ECCE Diploma',
+    experience: '7 Years',
+    bioEn: 'Known for calm warmth that helps first-time toddlers settle happily with zero tears.',
+    bioHi: 'नन्हे बच्चों को घर जैसा प्यार देकर उन्हें स्कूल में आसानी से घुलने-मिलने में मदद करती हैं।',
+    initials: 'KD',
+    accent: 'coral',
+  },
+  {
+    id: 'tm-5',
+    name: 'Rajesh Tiwari',
+    roleEn: 'UKG & Hindi Foundation',
+    roleHi: 'यूकेजी एवं हिंदी शिक्षक',
+    qualification: 'M.A., B.Ed.',
+    experience: '9 Years',
+    bioEn: 'Prepares UKG learners with strong reading, mental math, and confident stage speaking.',
+    bioHi: 'यूकेजी बच्चों को कक्षा 1 के लिए पढ़ना, सरल गणित और मंच पर बोलना सिखाते हैं।',
+    initials: 'RT',
+    accent: 'sky',
+  },
+  {
+    id: 'tm-6',
+    name: 'Meera Pandey',
+    roleEn: 'Art, Music & Yoga Mentor',
+    roleHi: 'कला, संगीत एवं योग प्रशिक्षिका',
+    qualification: 'Diploma in Fine Arts & Yoga',
+    experience: '5 Years',
+    bioEn: 'Leads creative craft mornings, action rhymes, dance steps, and calming kids yoga.',
+    bioHi: 'रचनात्मक शिल्प, नृत्य, गीत और बच्चों के सरल योग सत्रों का संचालन करती हैं।',
+    initials: 'MP',
+    accent: 'garden',
+  },
+];
+
+export const INITIAL_REVIEWS: ReviewItem[] = [
+  {
+    id: 'rev-1',
+    parentName: 'Amit Kumar Srivastava',
+    childClass: 'LKG Parent',
+    rating: 5,
+    date: '2 months ago',
+    textEn: 'This school has a great atmosphere. Teachers treat every child like their own and my son wakes up excited to go to school every day.',
+    textHi: 'इस स्कूल का माहौल बहुत ही बढ़िया है। शिक्षिकाएं हर बच्चे को अपने बच्चे की तरह प्यार करती हैं और मेरा बेटा रोज़ खुशी से स्कूल जाता है।',
+  },
+  {
+    id: 'rev-2',
+    parentName: 'Ritu Mishra',
+    childClass: 'UKG Parent',
+    rating: 5,
+    date: '1 month ago',
+    textEn: 'The education here is very good. Within six months my daughter started speaking simple English sentences and reading Hindi clearly.',
+    textHi: 'यहाँ की पढ़ाई बहुत अच्छी है। छह महीने के भीतर ही मेरी बेटी सरल अंग्रेज़ी वाक्य बोलने और हिंदी साफ पढ़ने लगी।',
+  },
+  {
+    id: 'rev-3',
+    parentName: 'Sandeep Upadhyay',
+    childClass: 'Nursery Parent',
+    rating: 5,
+    date: '3 weeks ago',
+    textEn: 'Safe CCTV campus, clean classrooms, and very polite staff. Definitely one of the best schools for young kids.',
+    textHi: 'सुरक्षित CCTV कैंपस, साफ कक्षाएं और बहुत विनम्र स्टाफ। छोटे बच्चों के लिए निश्चित रूप से बहुत अच्छा स्कूल।',
+  },
+  {
+    id: 'rev-4',
+    parentName: 'Neha Choubey',
+    childClass: 'Playgroup Parent',
+    rating: 5,
+    date: '3 months ago',
+    textEn: 'My two-year-old was shy at first, but Kavita ma’am handled her with such patience. Now she loves rhymes and drawing time.',
+    textHi: 'मेरी दो साल की बेटी पहले बहुत झिझकती थी, लेकिन कविता मैम के प्यार से अब उसे कविताएँ और ड्रॉइंग बहुत पसंद हैं।',
+  },
+  {
+    id: 'rev-5',
+    parentName: 'Pankaj Sinha',
+    childClass: 'LKG Parent',
+    rating: 5,
+    date: '4 months ago',
+    textEn: 'Online fee receipt and regular updates from teachers save so much time. Transparent fees and zero hidden charges.',
+    textHi: 'ऑनलाइन फीस रसीद और शिक्षकों के नियमित अपडेट से बहुत सुविधा होती है। पूरी तरह पारदर्शी शुल्क व्यवस्था।',
+  },
+  {
+    id: 'rev-6',
+    parentName: 'Shalini Gupta',
+    childClass: 'UKG Parent',
+    rating: 5,
+    date: '2 months ago',
+    textEn: 'Festivals like Diwali, Independence Day, and Sports Day are celebrated thoughtfully so kids learn values along with joy.',
+    textHi: 'दिवाली, स्वतंत्रता दिवस और खेल दिवस बहुत अच्छे से मनाए जाते हैं जिससे बच्चे खुशी के साथ अच्छे संस्कार भी सीखते हैं।',
+  },
+];
+
+export const INITIAL_STUDENTS: StudentRecord[] = [
+  {
+    id: 'stu-101',
+    rollNo: 'LKG-04',
+    name: 'Aarav Kumar',
+    className: 'LKG',
+    dob: '2022-03-14',
+    gender: 'Boy',
+    parentName: 'Pradeep Kumar',
+    parentPhone: '7992367489',
+    admissionNo: 'KGES-2026-0104',
+    bloodGroup: 'B+',
+    transportRoute: 'Unknown Location',
+    feeDueAmount: 950,
+    feeDueDate: '2027-01-10',
+  },
+  {
+    id: 'stu-102',
+    rollNo: 'NUR-09',
+    name: 'Ananya Verma',
+    className: 'Nursery',
+    dob: '2023-05-20',
+    gender: 'Girl',
+    parentName: 'Ramesh Verma',
+    parentPhone: '9835012345',
+    admissionNo: 'KGES-2026-0112',
+    bloodGroup: 'O+',
+    transportRoute: 'Patel Chowk',
+    feeDueAmount: 0,
+    feeDueDate: '2027-01-10',
+  },
+  {
+    id: 'stu-103',
+    rollNo: 'UKG-02',
+    name: 'Reyansh Mishra',
+    className: 'UKG',
+    dob: '2021-01-08',
+    gender: 'Boy',
+    parentName: 'Ritu Mishra',
+    parentPhone: '9431200011',
+    admissionNo: 'KGES-2026-0087',
+    bloodGroup: 'A+',
+    transportRoute: 'Ekta Chowk',
+    feeDueAmount: 1050,
+    feeDueDate: '2027-01-10',
+  },
+];
+
+export const INITIAL_ADMISSIONS: AdmissionRecord[] = [
+  {
+    id: 'adm-1',
+    applicationNo: 'KGES-2026-1001',
+    childName: 'Diya Pandey',
+    dob: '2023-02-11',
+    gender: 'Girl',
+    classApplied: 'Nursery',
+    fatherName: 'Manoj Pandey',
+    motherName: 'Pooja Pandey',
+    phone: '9934567890',
+    email: 'manoj.p@example.com',
+    address: 'Unknown Location',
+    previousSchool: '',
+    photoPreview: '',
+    status: 'Under Review',
+    submittedAt: '2026-12-19T09:15:00.000Z',
+    remarks: 'Birth certificate verified at counter.',
+  },
+  {
+    id: 'adm-2',
+    applicationNo: 'KGES-2026-1002',
+    childName: 'Vivaan Singh',
+    dob: '2024-01-25',
+    gender: 'Boy',
+    classApplied: 'Playgroup',
+    fatherName: 'Deepak Singh',
+    motherName: 'Kiran Singh',
+    phone: '9905123456',
+    email: 'deepak.s@example.com',
+    address: 'Unknown Location',
+    previousSchool: '',
+    photoPreview: '',
+    status: 'Submitted',
+    submittedAt: '2026-12-20T11:40:00.000Z',
+    remarks: '',
+  },
+];
+
+export const INITIAL_ATTENDANCE: AttendanceRecord[] = [
+  {
+    date: '2026-12-19',
+    className: 'LKG',
+    records: { 'stu-101': 'Present' },
+  },
+  {
+    date: '2026-12-20',
+    className: 'LKG',
+    records: { 'stu-101': 'Present' },
+  },
+  {
+    date: '2026-12-21',
+    className: 'LKG',
+    records: { 'stu-101': 'Present' },
+  },
+];
+
+export const INITIAL_PAYMENTS: PaymentRecord[] = [
+  {
+    id: 'pay-1',
+    receiptNo: 'REC-2026-0412',
+    orderId: 'order_kges_nov26',
+    studentId: 'stu-101',
+    studentName: 'Aarav Kumar',
+    className: 'LKG',
+    parentPhone: '7992367489',
+    feeType: 'Tuition Fee – November 2026',
+    amount: 950,
+    method: 'UPI',
+    status: 'Paid',
+    paidAt: '2026-11-08T10:22:00.000Z',
+    mode: 'Live',
+  },
+  {
+    id: 'pay-2',
+    receiptNo: 'REC-2026-0488',
+    orderId: 'order_kges_dec26',
+    studentId: 'stu-101',
+    studentName: 'Aarav Kumar',
+    className: 'LKG',
+    parentPhone: '7992367489',
+    feeType: 'Tuition Fee – December 2026',
+    amount: 950,
+    method: 'UPI',
+    status: 'Paid',
+    paidAt: '2026-12-06T14:10:00.000Z',
+    mode: 'Live',
+  },
+  {
+    id: 'pay-3',
+    receiptNo: 'REC-2026-0495',
+    orderId: 'order_kges_nur12',
+    studentId: 'stu-102',
+    studentName: 'Ananya Verma',
+    className: 'Nursery',
+    parentPhone: '9835012345',
+    feeType: 'Tuition & Transport – December 2026',
+    amount: 1350,
+    method: 'Card',
+    status: 'Paid',
+    paidAt: '2026-12-09T09:05:00.000Z',
+    mode: 'Live',
+  },
+];
+
+export const INITIAL_MESSAGES: MessageItem[] = [
+  {
+    id: 'msg-1',
+    studentId: 'stu-101',
+    studentName: 'Aarav Kumar',
+    parentPhone: '7992367489',
+    senderRole: 'Parent',
+    senderName: 'Pradeep Kumar',
+    text: 'Good morning ma’am, Aarav enjoyed the drawing activity yesterday!',
+    sentAt: '2026-12-19T08:45:00.000Z',
+  },
+  {
+    id: 'msg-2',
+    studentId: 'stu-101',
+    studentName: 'Aarav Kumar',
+    parentPhone: '7992367489',
+    senderRole: 'Teacher',
+    senderName: 'Priya Singh',
+    text: 'Thank you ji! He colored his butterfly neatly and shared crayons happily with his friends.',
+    sentAt: '2026-12-19T12:15:00.000Z',
+  },
+];
+
+export const INITIAL_ENQUIRIES: EnquiryItem[] = [
+  {
+    id: 'enq-1',
+    name: 'Vikash Sharma',
+    phone: '9708112233',
+    email: 'vikash.sh@example.com',
+    type: 'School Visit',
+    childAge: '3.5 Years',
+    preferredDate: '2026-12-23',
+    preferredTime: '10:30 AM',
+    message: 'Would like to tour Nursery classrooms and discuss transport for Patel Chowk.',
+    status: 'New',
+    createdAt: '2026-12-20T15:00:00.000Z',
+  },
+];
+
+export const INITIAL_AUDIT_LOGS: AuditLogItem[] = [];

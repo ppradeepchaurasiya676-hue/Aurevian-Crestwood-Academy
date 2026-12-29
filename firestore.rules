@@ -1,0 +1,224 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Reusable Hardened Primitives ----
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrapDirector() {
+      return isVerified() && request.auth.token.email == 'ppradeepchaurasiya676@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrapDirector() || (
+        isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ---- Validation Blueprints ----
+    function isValidFeeItem(data) {
+      return data.keys().hasAll(['className', 'admissionFee', 'tuitionMonthly', 'activityAnnual', 'transportMonthly', 'updatedAt'])
+        && data.keys().hasOnly(['className', 'admissionFee', 'tuitionMonthly', 'activityAnnual', 'transportMonthly', 'updatedAt'])
+        && data.className in ['Playgroup', 'Nursery', 'LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10']
+        && data.admissionFee is number && data.admissionFee >= 0 && data.admissionFee <= 100000
+        && data.tuitionMonthly is number && data.tuitionMonthly >= 0 && data.tuitionMonthly <= 50000
+        && data.activityAnnual is number && data.activityAnnual >= 0 && data.activityAnnual <= 50000
+        && data.transportMonthly is number && data.transportMonthly >= 0 && data.transportMonthly <= 20000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFaqItem(data) {
+      return data.keys().hasAll(['category', 'questionEn', 'answerEn', 'questionHi', 'answerHi', 'updatedAt'])
+        && data.keys().hasOnly(['category', 'questionEn', 'answerEn', 'questionHi', 'answerHi', 'updatedAt'])
+        && data.category is string && data.category.size() > 0 && data.category.size() <= 40
+        && data.questionEn is string && data.questionEn.size() > 0 && data.questionEn.size() <= 240
+        && data.answerEn is string && data.answerEn.size() > 0 && data.answerEn.size() <= 1000
+        && data.questionHi is string && data.questionHi.size() > 0 && data.questionHi.size() <= 240
+        && data.answerHi is string && data.answerHi.size() > 0 && data.answerHi.size() <= 1000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNoticeItem(data) {
+      return data.keys().hasAll(['title', 'body', 'audience', 'date', 'authorUid', 'createdAt'])
+        && data.keys().hasOnly(['title', 'body', 'audience', 'date', 'authorUid', 'createdAt'])
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 160
+        && data.body is string && data.body.size() > 0 && data.body.size() <= 1200
+        && data.audience in ['All', 'Playgroup', 'Nursery', 'LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10']
+        && data.date is string && data.date.size() > 0 && data.date.size() <= 20
+        && data.authorUid is string && data.authorUid.size() > 0 && data.authorUid.size() <= 128
+        && data.createdAt is timestamp;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll(['album', 'titleEn', 'titleHi', 'imageUrl', 'date', 'createdAt'])
+        && data.keys().hasOnly(['album', 'titleEn', 'titleHi', 'imageUrl', 'date', 'createdAt'])
+        && data.album is string && data.album.size() > 0 && data.album.size() <= 60
+        && data.titleEn is string && data.titleEn.size() > 0 && data.titleEn.size() <= 140
+        && data.titleHi is string && data.titleHi.size() > 0 && data.titleHi.size() <= 140
+        && data.imageUrl is string && data.imageUrl.size() > 0 && data.imageUrl.size() <= 500
+        && (data.imageUrl.matches('^https://.*') || data.imageUrl.matches('^/src/assets/images/.*'))
+        && data.date is string && data.date.size() > 0 && data.date.size() <= 20
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdmission(data) {
+      return data.keys().hasAll(['applicationNo', 'childName', 'dob', 'gender', 'classApplied', 'parentName', 'phone', 'address', 'status', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['applicationNo', 'childName', 'dob', 'gender', 'classApplied', 'parentName', 'phone', 'email', 'address', 'status', 'ownerUid', 'createdAt', 'updatedAt'])
+        && data.applicationNo is string && data.applicationNo.size() <= 32 && data.applicationNo.matches('^KGES-[0-9]{4}-[0-9]{4}$')
+        && data.childName is string && data.childName.size() > 0 && data.childName.size() <= 100
+        && data.dob is string && data.dob.size() > 0 && data.dob.size() <= 20
+        && data.gender in ['Boy', 'Girl', 'Other']
+        && data.classApplied in ['Playgroup', 'Nursery', 'LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5', 'Class 6', 'Class 7', 'Class 8', 'Class 9', 'Class 10']
+        && data.parentName is string && data.parentName.size() > 0 && data.parentName.size() <= 100
+        && data.phone is string && data.phone.matches('^[0-9]{10}$')
+        && (!('email' in data) || (data.email is string && data.email.size() <= 120))
+        && data.address is string && data.address.size() > 0 && data.address.size() <= 300
+        && data.status in ['Submitted', 'Under Review', 'Approved', 'Waitlisted']
+        && data.ownerUid is string && data.ownerUid.size() > 0 && data.ownerUid.size() <= 128
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll(['name', 'phone', 'type', 'message', 'status', 'createdAt'])
+        && data.keys().hasOnly(['name', 'phone', 'type', 'preferredDate', 'message', 'status', 'createdAt'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+        && data.phone is string && data.phone.matches('^[0-9]{10}$')
+        && data.type in ['Enquiry', 'School Visit']
+        && (!('preferredDate' in data) || (data.preferredDate is string && data.preferredDate.size() <= 20))
+        && data.message is string && data.message.size() > 0 && data.message.size() <= 600
+        && data.status in ['New', 'Contacted', 'Completed']
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['role', 'email', 'createdAt'])
+        && data.keys().hasOnly(['role', 'email', 'createdAt'])
+        && data.role in ['Director', 'Teacher', 'Accountant']
+        && data.email is string && data.email.size() > 0 && data.email.size() <= 120
+        && data.createdAt is timestamp;
+    }
+
+    // ---- Public Catalog Collections (Read: Public, Write: Verified Admin) ----
+    match /fee_structure/{classId} {
+      allow get: if isValidId(classId);
+      allow list: if true;
+      allow create: if isVerified() && isValidId(classId) && isValidFeeItem(incoming())
+        && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isVerified() && isValidId(classId) && isValidFeeItem(incoming())
+        && incoming().updatedAt == request.time && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['admissionFee', 'tuitionMonthly', 'activityAnnual', 'transportMonthly', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(classId);
+    }
+
+    match /faqs/{faqId} {
+      allow get: if isValidId(faqId);
+      allow list: if true;
+      allow create: if isVerified() && isValidId(faqId) && isValidFaqItem(incoming())
+        && incoming().updatedAt == request.time && isAdmin();
+      allow update: if isVerified() && isValidId(faqId) && isValidFaqItem(incoming())
+        && incoming().updatedAt == request.time && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'questionEn', 'answerEn', 'questionHi', 'answerHi', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(faqId);
+    }
+
+    match /notices_public/{noticeId} {
+      allow get: if isValidId(noticeId);
+      allow list: if true;
+      allow create: if isVerified() && isValidId(noticeId) && isValidNoticeItem(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().createdAt == request.time && isAdmin();
+      allow update: if isVerified() && isValidId(noticeId) && isValidNoticeItem(incoming())
+        && incoming().authorUid == existing().authorUid
+        && incoming().createdAt == existing().createdAt
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'body', 'audience', 'date']);
+      allow delete: if isAdmin() && isValidId(noticeId);
+    }
+
+    match /gallery_albums/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isVerified() && isValidId(itemId) && isValidGalleryItem(incoming())
+        && incoming().createdAt == request.time && isAdmin();
+      allow update: if isVerified() && isValidId(itemId) && isValidGalleryItem(incoming())
+        && incoming().createdAt == existing().createdAt
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['album', 'titleEn', 'titleHi', 'imageUrl', 'date']);
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    // ---- Protected PII Collections ----
+    match /admissions/{appId} {
+      allow get: if isValidId(appId) && isVerified() && (existing().ownerUid == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.ownerUid == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(appId) && isValidAdmission(incoming())
+        && incoming().ownerUid == request.auth.uid
+        && incoming().status == 'Submitted'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(appId) && isValidAdmission(incoming())
+        && incoming().ownerUid == existing().ownerUid
+        && incoming().applicationNo == existing().applicationNo
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin()
+          || (
+            existing().ownerUid == request.auth.uid
+            && existing().status == 'Submitted'
+            && incoming().status == 'Submitted'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['phone', 'email', 'address', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(appId);
+    }
+
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(enquiryId) && isValidEnquiry(incoming())
+        && incoming().status == 'New'
+        && incoming().createdAt == request.time;
+      allow update: if isVerified() && isValidId(enquiryId) && isValidEnquiry(incoming())
+        && incoming().createdAt == existing().createdAt
+        && isAdmin()
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status']);
+      allow delete: if isAdmin() && isValidId(enquiryId);
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isVerified() && (request.auth.uid == adminUid || isBootstrapDirector());
+      allow list: if isBootstrapDirector();
+      allow create: if isBootstrapDirector() && isValidId(adminUid) && isValidAdminRecord(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isBootstrapDirector() && isValidId(adminUid) && isValidAdminRecord(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['role', 'email']);
+      allow delete: if isBootstrapDirector() && isValidId(adminUid);
+    }
+  }
+}

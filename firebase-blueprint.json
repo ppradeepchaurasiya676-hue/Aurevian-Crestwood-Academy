@@ -1,0 +1,137 @@
+{
+  "entities": {
+    "FeeItem": {
+      "title": "FeeItem",
+      "description": "Class-wise fee structure published by the school",
+      "type": "object",
+      "properties": {
+        "className": { "type": "string", "enum": ["Playgroup", "Nursery", "LKG", "UKG", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10"] },
+        "admissionFee": { "type": "number" },
+        "tuitionMonthly": { "type": "number" },
+        "activityAnnual": { "type": "number" },
+        "transportMonthly": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["className", "admissionFee", "tuitionMonthly", "activityAnnual", "transportMonthly", "updatedAt"]
+    },
+    "FaqItem": {
+      "title": "FaqItem",
+      "description": "Frequently asked question displayed on the FAQ page",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "maxLength": 40 },
+        "questionEn": { "type": "string", "maxLength": 240 },
+        "answerEn": { "type": "string", "maxLength": 1000 },
+        "questionHi": { "type": "string", "maxLength": 240 },
+        "answerHi": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "questionEn", "answerEn", "questionHi", "answerHi", "updatedAt"]
+    },
+    "NoticeItem": {
+      "title": "NoticeItem",
+      "description": "School notice or circular visible to parents",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "body": { "type": "string", "maxLength": 1200 },
+        "audience": { "type": "string", "enum": ["All", "Playgroup", "Nursery", "LKG", "UKG", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10"] },
+        "date": { "type": "string", "maxLength": 20 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "audience", "date", "authorUid", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "School event gallery photo metadata",
+      "type": "object",
+      "properties": {
+        "album": { "type": "string", "maxLength": 60 },
+        "titleEn": { "type": "string", "maxLength": 140 },
+        "titleHi": { "type": "string", "maxLength": 140 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "date": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["album", "titleEn", "titleHi", "imageUrl", "date", "createdAt"]
+    },
+    "AdmissionApplication": {
+      "title": "AdmissionApplication",
+      "description": "Student admission record containing parent PII",
+      "type": "object",
+      "properties": {
+        "applicationNo": { "type": "string", "maxLength": 32, "pattern": "^KGES-[0-9]{4}-[0-9]{4}$" },
+        "childName": { "type": "string", "maxLength": 100 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["Boy", "Girl", "Other"] },
+        "classApplied": { "type": "string", "enum": ["Playgroup", "Nursery", "LKG", "UKG", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5", "Class 6", "Class 7", "Class 8", "Class 9", "Class 10"] },
+        "parentName": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 15, "pattern": "^[0-9]{10}$" },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Submitted", "Under Review", "Approved", "Waitlisted"] },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["applicationNo", "childName", "dob", "gender", "classApplied", "parentName", "phone", "address", "status", "ownerUid", "createdAt", "updatedAt"]
+    },
+    "EnquiryRecord": {
+      "title": "EnquiryRecord",
+      "description": "Contact enquiry or visit request containing PII",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 15, "pattern": "^[0-9]{10}$" },
+        "type": { "type": "string", "enum": ["Enquiry", "School Visit"] },
+        "preferredDate": { "type": "string", "maxLength": 20 },
+        "message": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "type", "message", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Verified school staff role assignment",
+      "type": "object",
+      "properties": {
+        "role": { "type": "string", "enum": ["Director", "Teacher", "Accountant"] },
+        "email": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["role", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/fee_structure/{classId}": {
+      "schema": { "$ref": "#/entities/FeeItem" },
+      "description": "Publicly readable class fee table editable only by verified admins"
+    },
+    "/faqs/{faqId}": {
+      "schema": { "$ref": "#/entities/FaqItem" },
+      "description": "Publicly readable bilingual FAQ records editable only by verified admins"
+    },
+    "/notices_public/{noticeId}": {
+      "schema": { "$ref": "#/entities/NoticeItem" },
+      "description": "Publicly readable school notices managed by verified admins"
+    },
+    "/gallery_albums/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Publicly readable campus event gallery items managed by verified admins"
+    },
+    "/admissions/{appId}": {
+      "schema": { "$ref": "#/entities/AdmissionApplication" },
+      "description": "Protected admission applications readable only by the owning parent or verified admin"
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/EnquiryRecord" },
+      "description": "Contact enquiries and school visit requests readable only by verified admins"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Verified staff roles readable by the staff member or Director"
+    }
+  }
+}
