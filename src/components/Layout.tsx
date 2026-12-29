@@ -31,7 +31,7 @@ const ALL_PAGES = [
 ];
 
 export function Layout({ children }: { children: ReactNode }) {
-  const { lang, toggleLang, t } = useLanguage();
+  const { t } = useLanguage();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const location = useLocation();
 
@@ -55,7 +55,7 @@ export function Layout({ children }: { children: ReactNode }) {
               alt="Aurevian Crestwood Academy Logo"
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover shadow-sm border border-sky-100 shrink-0"
             />
-            <span>{lang === 'hi' ? 'ऑरेवियन क्रेस्टवुड एकेडमी' : 'Aurevian Crestwood Academy'}</span>
+            <span>Aurevian Crestwood Academy</span>
           </Link>
 
           {/* Zone 2: 5 Concise Single-line Nav Links (Desktop) */}
@@ -124,17 +124,6 @@ export function Layout({ children }: { children: ReactNode }) {
               </button>
             </div>
 
-            <div className="mb-5">
-              <button
-                type="button"
-                onClick={toggleLang}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#FEF3C7] text-[#1E293B] font-semibold text-sm flex items-center justify-between"
-              >
-                <span>{t('Language / भाषा', 'भाषा / Language')}</span>
-                <span>{lang === 'en' ? 'हिन्दी में देखें' : 'View in English'}</span>
-              </button>
-            </div>
-
             <nav className="flex flex-col gap-1" aria-label="All Pages">
               {ALL_PAGES.map((item) => {
                 const active = location.pathname === item.to;
@@ -181,15 +170,6 @@ export function Layout({ children }: { children: ReactNode }) {
             <p className="text-xs text-sky-100/80 leading-relaxed">
               {SCHOOL_INFO.address}
             </p>
-            <div className="mt-4">
-              <button
-                type="button"
-                onClick={toggleLang}
-                className="px-3.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-white transition-colors"
-              >
-                {lang === 'en' ? 'भाषा बदलें: हिन्दी' : 'Switch Language: English'}
-              </button>
-            </div>
           </div>
 
           <div>

@@ -20,7 +20,7 @@ const DIRECTOR_IMG = '/src/assets/images/director_portrait_warm_1797908266691.jp
 const PRINCIPAL_IMG = '/src/assets/images/principal_portrait_warm_1797909512155.jpg';
 
 export function HomePage() {
-  const { lang, toggleLang, t } = useLanguage();
+  const { t } = useLanguage();
   const { catalog } = useSchool();
   const featuredReviews = catalog.reviews.slice(0, 3);
 
@@ -66,15 +66,7 @@ export function HomePage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             <div className="lg:col-span-6 space-y-6">
               <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#475569]">
-                <span>{t('Unknown Location', 'अज्ञात स्थान')}</span>
-                <span aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  onClick={toggleLang}
-                  className="font-semibold text-[#0369A1] underline decoration-[#F59E0B] decoration-2 underline-offset-4 hover:text-[#0284C7]"
-                >
-                  {lang === 'en' ? 'हिन्दी में पढ़ें' : 'Read in English'}
-                </button>
+                <span>{t('Unknown Location')}</span>
               </div>
 
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.08] tracking-tight text-[#0F2942] [text-wrap:balance]">
@@ -146,7 +138,7 @@ export function HomePage() {
                 aria-hidden="true"
                 className="hidden sm:flex absolute -bottom-5 right-6 w-12 h-12 rounded-2xl bg-[#FFEDD5] text-[#C2410C] font-display text-2xl font-extrabold items-center justify-center shadow-[0_6px_0_0_#EA580C,0_14px_22px_-8px_rgba(234,88,12,0.4)] animate-float-soft"
               >
-                क
+                C
               </div>
             </div>
           </div>
