@@ -1,8 +1,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ExternalLink, Menu, MessageCircle, Phone, X } from 'lucide-react';
+import { Menu, MessageCircle, Phone, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SCHOOL_INFO } from '../lib/pdf';
+import { PpwDevStudioLogo } from './PpwDevStudioLogo';
 
 const SCHOOL_LOGO = '/src/assets/images/school_logo_emblem_1797909136701.jpg';
 
@@ -44,29 +45,18 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="min-h-screen flex flex-col bg-[#FFFCF5] text-[#1E293B]">
       {/* Strict 3-zone Top Bar Contract */}
       <header className="sticky top-0 z-40 bg-[#FFFCF5]/95 backdrop-blur-md border-b border-slate-200/80 no-print">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[68px] sm:h-[78px] flex items-center justify-between gap-3 sm:gap-6">
-          {/* Zone 1: Pure HTML/CSS Brand Logo */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+          {/* Zone 1: Single-line Brand Wordmark */}
           <Link
             to="/"
-            aria-label="PPW DevStudio Home"
-            className="inline-flex items-center gap-2.5 sm:gap-3.5 shrink-0 font-['Plus_Jakarta_Sans',sans-serif] leading-none whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284C7] rounded-xl"
+            className="inline-flex items-center gap-2.5 font-display text-base sm:text-xl lg:text-2xl font-extrabold tracking-tight text-[#0369A1] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0284C7] rounded"
           >
-            <span className="relative flex items-center justify-center w-11 h-11 sm:w-[56px] sm:h-[56px] rounded-[11px] sm:rounded-[14px] bg-gradient-to-br from-[#102A5C] to-[#138FD0] text-white font-extrabold text-[13px] sm:text-[15px] tracking-tight shrink-0 select-none">
-              PPW
-              <span
-                aria-hidden="true"
-                className="absolute -top-[3px] -right-[3px] w-[11px] h-[11px] sm:w-[14px] sm:h-[14px] rounded-full bg-[#FBBF24] border-2 border-white"
-              />
-            </span>
-            <span className="flex flex-col justify-center min-w-0">
-              <span className="text-[20px] sm:text-[26px] leading-[1.08] tracking-[-0.02em] whitespace-nowrap">
-                <span className="font-extrabold text-[#0F2557]">PPW</span>{' '}
-                <span className="font-light text-[#0EA5E9]">DevStudio</span>
-              </span>
-              <span className="mt-1 sm:mt-[3px] text-[10px] sm:text-[14px] font-semibold uppercase text-[#475569] tracking-[1.5px] sm:tracking-[2px] leading-none whitespace-nowrap">
-                BY PRADEEP KUMAR
-              </span>
-            </span>
+            <img
+              src={SCHOOL_LOGO}
+              alt="Aurevian Crestwood Academy Logo"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover shadow-sm border border-sky-100 shrink-0"
+            />
+            <span>Aurevian Crestwood Academy</span>
           </Link>
 
           {/* Zone 2: 5 Concise Single-line Nav Links (Desktop) */}
@@ -221,15 +211,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 </span>
               </div>
               <div className="pt-2">
-                <a
-                  href={SCHOOL_INFO.portfolioUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0077B6] hover:bg-[#005F94] active:bg-[#004E7A] text-white text-sm font-semibold shadow-[0_6px_18px_rgba(0,119,182,0.35)] hover:shadow-[0_10px_24px_rgba(0,95,148,0.45)] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
-                >
-                  <span>{t('View Portfolio', 'पोर्टफोलियो देखें')}</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" />
-                </a>
+                <PpwDevStudioLogo compact buttonLabel={t('View Portfolio')} />
               </div>
             </div>
           </div>

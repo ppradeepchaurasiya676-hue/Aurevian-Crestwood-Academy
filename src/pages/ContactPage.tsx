@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, Clock, ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { CheckCircle2, Clock, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { PpwDevStudioLogo } from '../components/PpwDevStudioLogo';
 import { useLanguage } from '../contexts/LanguageContext';
 import { SCHOOL_INFO } from '../lib/pdf';
 
@@ -274,16 +275,8 @@ export function ContactPage() {
               </span>
             </div>
 
-            <div className="pt-2 border-t border-sky-200/70">
-              <a
-                href={SCHOOL_INFO.portfolioUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#0077B6] hover:bg-[#005F94] active:bg-[#004E7A] text-white text-sm font-semibold shadow-[0_6px_18px_rgba(0,119,182,0.28)] hover:shadow-[0_10px_24px_rgba(0,95,148,0.38)] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077B6]"
-              >
-                <span>{t('Visit Portfolio Website', 'पोर्टफोलियो वेबसाइट देखें')}</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
+            <div className="pt-3 border-t border-sky-200/70">
+              <PpwDevStudioLogo buttonLabel={t('Visit Portfolio Website')} />
             </div>
           </div>
 

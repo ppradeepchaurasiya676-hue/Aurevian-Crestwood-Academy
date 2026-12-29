@@ -2,13 +2,13 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
-  ExternalLink,
   HeartHandshake,
   MapPin,
   Phone,
   ShieldCheck,
   Star,
 } from 'lucide-react';
+import { PpwDevStudioLogo } from '../components/PpwDevStudioLogo';
 import { SafeImage } from '../components/SafeImage';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useSchool } from '../contexts/SchoolContext';
@@ -371,16 +371,8 @@ export function HomePage() {
                 {t('View FAQs', 'सामान्य प्रश्न')}
               </Link>
             </div>
-            <div className="pt-1">
-              <a
-                href={SCHOOL_INFO.portfolioUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#0077B6] hover:bg-[#005F94] active:bg-[#004E7A] text-white text-sm font-semibold shadow-[0_6px_18px_rgba(0,119,182,0.28)] hover:shadow-[0_10px_24px_rgba(0,95,148,0.38)] hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0077B6]"
-              >
-                <span>{t('View Portfolio', 'पोर्टफोलियो देखें')}</span>
-                <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
+            <div className="pt-2">
+              <PpwDevStudioLogo buttonLabel={t('View Portfolio')} />
             </div>
           </div>
 
