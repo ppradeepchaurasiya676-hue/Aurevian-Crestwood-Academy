@@ -11,7 +11,7 @@ export const SCHOOL_INFO = {
   phoneHref: '#',
   whatsapp: '',
   email: 'Unknown',
-  portfolioUrl: 'https://ppw-devstudio-protfolio.vercel.app/',
+  portfolioUrl: 'https://ppw-devstudio-protfolio-seven.vercel.app/',
   rating: '4.9',
   reviewCount: 103,
   hoursEn: 'Monday – Saturday, 8:00 AM – 1:30 PM',
